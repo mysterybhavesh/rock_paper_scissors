@@ -1,3 +1,27 @@
+function camelise(string) {
+    // Translate "border-left-width" to "borderLeftWidth"
+    array = string.split('-')
+    camelised = array.map((element, index) => index == 0 ? element : element[0].toUpperCase() + element.slice(1));
+    return camelised.join('')
+}
+
+
+function filterRange(arr, a, b) {
+    // Return an array of elements with values higher or equal to a and lower or equal to b
+    return arr.filter(item => (item >= a) && (item <= b))
+}
+
+function filterRangeInPlace(arr, a, b) {
+    // Return an array of elements with values higher or equal to a and lower or equal to b
+    return arr.forEach((item, index, arr) => {
+            if (item < a || item > b) arr.splice(index, 1)
+        }
+    )
+}
+
+// #############################################################################################################################
+// #############################################################################################################################
+
 let choices = ['rock', 'paper', 'scissor'];
 let humanScore = 0;
 let computerScore = 0;
@@ -81,4 +105,75 @@ function play_game() {
     console.log(`${highest_scorer} scored the highest: ${winning_score}/5!`)
 }
 
-play_game()
+
+// #############################################################################################################################
+// #############################################################################################################################
+
+
+function sortDesc(arr) {
+    // Return an array of elements with values higher or equal to a and lower or equal to b
+    return arr.sort(( a, b ) => b - a )
+}
+
+function copySorted(arr) {
+    return arr.slice().sort()
+}
+
+function sortByAge(arr) {
+    return arr.sort((a, b) => a.age - b.age )
+}
+
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i-- ) {
+        let j = Math.floor(Math.random() * (i + 1));
+
+        [array[i], array[j]] = [array[j], array[i]]
+    }
+}
+
+
+// #############################################################################################################################
+// #############################################################################################################################
+
+
+function getAverageAge(arr) {
+    return arr.reduce( (sum, item) => sum + item.age , 0) / arr.length
+}
+
+// SELF-WORKING SOLUTION
+//
+// function unique(arr) {
+//     // Traverse the given array and push the element to the new unique_array if it's not already present.
+//     let unique_array = []
+//     original: for (let i = 0; i < arr.length; i++) {
+//         for (let j = 0; j < unique_array.length; j++) {
+//             if (arr[i] == unique_array[j]) {
+//                 unique_array.push()
+//                 continue original;
+//             }
+//         }
+//         unique_array.push(arr[i])
+//     }
+//     return unique_array
+// }
+
+function unique(arr) {
+    // Traverse the given array and push the element to the new unique_array if it's not already present.
+    let unique_array = []
+
+    for (let item of arr) {
+        if (!unique_array.includes(item)) unique_array.push(item)
+    }
+    return unique_array
+}
+
+function groupById(arr) {
+    obj = {}
+
+    array = arr.forEach( item => obj[item.id] = item)
+    return obj
+}
+
+function reduceById(arr) {
+    return arr.reduce((obj, item) => obj[item.id] = item, {})
+}
